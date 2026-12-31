@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Klötzchen</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#efc477">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Klötzchen">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-32.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(atkinson-hyperlegible-latin-400-normal.woff2)}@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(atkinson-hyperlegible-latin-700-normal.woff2)}@font-face{font-family:"Bree Serif";font-display:swap;src:url(bree-serif-latin-400-normal.woff2)}</style>
+<style>
+:root{--honey:#efc477;--ink:#2e180a;--walnut:#4b2a15;--hole:#6a4124;--red:#b8391b;--cream:#fff4dc}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{color-scheme:light;margin:0;background:var(--honey);color:var(--ink);font:18px/1.45 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Bree Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button{font:700 18px/1.15 "Atkinson Hyperlegible",Verdana,sans-serif;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:4px solid #0b5fd0;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{--h:8;--av:calc(100svh - 330px);--mx:min(calc(100vw - 32px),600px);--w:max(min(var(--mx),calc((var(--av) - 16px - (var(--h) - 1)*3px)/var(--h)*8 + 37px)),270px);width:var(--w);margin:auto;padding-top:10px;display:grid;gap:12px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+header{display:flex;align-items:flex-end;gap:8px;height:64px}
+header svg{width:66px;height:64px;flex:none;margin-bottom:-14px;z-index:1}
+h1{font-size:clamp(24px,8.2vw,32px);flex:1}
+.pts{text-align:right;line-height:1.1;font-size:16px}.pts b{display:block;font:400 32px/1 "Bree Serif",Georgia,serif}
+.bird.hop{animation:hop .5s 2}@keyframes hop{40%{transform:translateY(-12px) rotate(-6deg)}}
+#board{position:relative;width:var(--w);height:calc((var(--w) - 37px)/8*var(--h) + 16px + (var(--h) - 1)*3px);padding:8px;background:var(--walnut);border-radius:14px;box-shadow:0 5px 0 #2f180a,0 12px 20px #6b3d1466;display:grid;grid-template:repeat(var(--h),minmax(0,1fr))/repeat(8,minmax(0,1fr));gap:3px}
+.c{border-radius:5px;background:var(--hole);padding:0}
+.k1{--a:#fbe3b4;--b:#e9bf7c}.k2{--a:#f3ae74;--b:#d9824a}.k3{--a:#f7cf6a;--b:#e2a732}.k4{--a:#f6c5a4;--b:#e09a77}.k5{--a:#dfd0a0;--b:#bda968}
+.on{background:repeating-linear-gradient(8deg,#0000 0 6px,#7a401018 6px 8px),linear-gradient(150deg,var(--a),var(--b));box-shadow:inset 2px 2px 0 #fff8,inset -2px -3px 0 #7a401055}
+.go{background:#fff4dce6;box-shadow:inset 0 0 0 3px #fff,0 0 0 2px #fff}.set{animation:set .16s}@keyframes set{from{transform:scale(1.14)}}#board.aim{touch-action:none}
+.line{filter:brightness(1.2) saturate(1.2);box-shadow:inset 0 0 0 3px #fff}
+.tip{background:#fff4dcb8;box-shadow:inset 0 0 0 3px #fff;animation:tip 1s infinite alternate}@keyframes tip{to{background:#fff4dc50}}
+.pop{animation:pop .45s forwards}@keyframes pop{30%{transform:scale(1.12);filter:brightness(1.35)}to{transform:scale(0);opacity:0}}
+</style>
+<main>
+<header>
+<svg class="bird" id="bird" viewBox="0 0 66 64" role="img" aria-label="Rotkehlchen"><path d="M25 50v12M36 50v12" stroke="#4b2a15" stroke-width="3" stroke-linecap="round"/><path d="M17 38 1 47l4 5 20-5z" fill="#573319"/><path d="M12 34C12 16 24 6 37 6c13 0 20 9 20 20 0 16-10 28-25 28-12 0-20-8-20-20z" fill="#80522f"/><path d="M57 26c0 16-10 28-25 28-3 0-6-.5-8-1.500C30 47 31 40 32 32c1-9 6-15 13-15 6 0 11 2 12 9z" fill="#e2602a"/><path d="M25 53c8 2 18-1 24-8-6 2-16 1-20-2-1 4-2 7-4 10z" fill="#fff0d6"/><path d="M13 32c8-5 17 0 17 7-5 8-14 7-17-7z" fill="#5f391d"/><path d="m56 20 9 4-9 4z" fill="#3a2110"/><circle cx="45" cy="19" r="3.600" fill="#1d0e05"/><circle cx="46.200" cy="17.800" r="1.200" fill="#fff"/></svg>
+<h1>Klötzchen</h1>
+<div class="pts" aria-live="polite">Punkte<b id="score">0</b></div>
+</header>
+<div id="board" aria-label="Spielbrett"></div>
+<style>
+#msg{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+#tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.slot{height:104px;border-radius:14px;background:#dba650;display:grid;place-items:center;touch-action:none;padding:0}
+.slot.sel{background:var(--cream);box-shadow:0 0 0 4px var(--red)}
+.slot.no .p{opacity:.4}.shake{animation:shake .35s}@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.p{display:grid;gap:2px;pointer-events:none}.p i{border-radius:4px}
+#fly{position:fixed;left:0;top:0;z-index:9;pointer-events:none;display:none;gap:3px;filter:drop-shadow(0 8px 6px #0006)}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.keys button{padding:4px 2px;font-size:clamp(13px,4.1vw,17px)}main>header{margin-right:calc((var(--w) - var(--mx))/2)}#tray,.keys{width:var(--mx);margin-inline:calc((var(--w) - var(--mx))/2)}.tg span{display:block;font-weight:400}.keys .tg[aria-pressed=false]{background:#dba650;color:var(--ink);box-shadow:0 4px 0 #a87428}
+.keys button{min-height:58px;border-radius:14px;background:var(--walnut);color:var(--cream);box-shadow:0 4px 0 #2f180a}
+.keys button:active{transform:translateY(3px);box-shadow:0 1px 0 #2f180a}
+.keys button:disabled{opacity:.45}
+@media(min-width:700px) and (min-aspect-ratio:1/1){main{--av:calc(100svh - 110px);--mx:min(56vw,640px);width:min(94vw,calc(var(--w) + 300px));grid-template-columns:var(--w) minmax(0,1fr);column-gap:28px;grid-template-rows:auto auto 1fr}header{grid-column:1/-1}#board{grid-row:2/4}main>header{margin-right:0}#tray,.keys{width:auto;margin-inline:0}.keys{grid-template-columns:1fr;align-content:end}.slot{height:120px}}
+</style>
+<p id="msg" role="status">Ein Teil antippen, dann aufs Brett tippen.</p>
+<div id="tray"></div>
+<div class="keys"><button id="hint">Tipp</button><button id="mel" class="tg">Melodie<span></span></button><button id="snd" class="tg">Klopfen<span></span></button><button id="new">Neues Spiel</button></div>
+</main>
+<div id="fly"></div>
+<style>
+footer{max-width:640px;margin:36px auto 0;padding:0 16px 28px}
+footer h2{font-size:24px;margin:26px 0 8px}
+footer ul{margin:0;padding-left:22px}footer li{margin:4px 0}
+label{display:flex;align-items:center;gap:12px;min-height:48px}input{width:26px;height:26px;accent-color:var(--red);flex:none}
+summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.b{min-height:52px;padding:10px 20px;border-radius:14px;background:var(--walnut);color:var(--cream)}
+.b.l{background:#dba650;color:var(--ink)}
+dialog{border:0;border-radius:20px;background:var(--cream);color:var(--ink);padding:26px;width:min(400px,calc(100vw - 32px));font-size:20px}
+dialog::backdrop{background:#2e180a99}dialog h2{font-size:30px}dialog div{display:grid;gap:10px}
+</style>
+<style>[hidden]{display:none!important}#top{list-style:none;margin:0;padding:0}#top li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:baseline;gap:8px;margin:0;padding:9px 12px;border-bottom:2px solid #d39c45;font-size:19px}#top li b{font:400 24px/1.1 "Bree Serif",Georgia,serif}#top .me{background:var(--cream);border-radius:10px;border-color:#0000}</style>
+<footer>
+<h2>Die 10 besten Ergebnisse<small id="sz"></small></h2>
+<ol id="top"></ol>
+<p><button class="b l" id="reset">Liste zurücksetzen</button></p>
+<h2>Einstellungen</h2>
+<label><input type="checkbox" id="big">Größer: 8 x 10 Felder</label>
+<label><input type="checkbox" id="easy">Leichter: nur kleine Teile</label>
+<p><button class="b" id="how">Anleitung</button></p>
+<p id="ver">Version 1.6.0</p>
+</footer>
+<style>#sz{display:block;font:400 17px/1.4 "Atkinson Hyperlegible",Verdana,sans-serif}#ver{font-size:16px}
+#help{padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100% - 24px);font-size:18px;overscroll-behavior:contain}#help>header{position:sticky;top:0;height:auto;align-items:center;justify-content:space-between;background:var(--cream);padding:16px 20px;border-bottom:2px solid #dba650}#help>section{padding:8px 20px 24px}#help h3{font:400 24px/1.1 "Bree Serif",Georgia,serif;margin:28px 0 8px}#help ul{margin:0;padding-left:22px}#help li{margin:7px 0}#help div{display:block}</style>
+<dialog id="help" aria-labelledby="ht"><header><h2 id="ht" tabindex="-1" autofocus>So geht es</h2><button class="b" id="shut">Schließen</button></header><section>
+<ul><li>Ein Teil antippen, dann den Platz auf dem Brett antippen. Oder das Teil mit dem Finger aufs Brett ziehen.</li>
+<li>Finger auf dem Brett liegen lassen: Der Platz leuchtet auf und lässt sich noch verschieben. Erst beim Loslassen liegt das Teil. Neben dem Brett loslassen bricht ab.</li>
+<li>Wackelt ein Teil, passt es dort nicht. Blasse Teile passen gerade nirgends.</li>
+<li>Volle Reihen und Spalten verschwinden und geben Extrapunkte.</li>
+<li>Neue Teile kommen, wenn alle drei gelegt sind. Sie sind immer so gewählt, dass alle drei passen können.</li>
+<li>„Tipp“ zeigt einen guten Platz: einfach auf die blinkenden Felder tippen.</li>
+<li>„Melodie“ und „Klopfen“ schalten die Töne an und aus.</li>
+<li>Das große Brett hat 8 x 10 statt 8 x 8 Felder, ein eigenes Spiel und eine eigene Bestenliste. Beim Umschalten geht nichts verloren.</li></ul>
+<h3>Änderungen</h3><div id="log"><p><b>Version 1.6.0 – 31.12.2026</b></p><ul><li>Web-Fassung mit eigener Adresse, ohne Konto spielbar</li><li>Rotkehlchen als App-Symbol und Vollbild vom Home-Bildschirm</li><li>Schriften werden mitgeliefert, keine Verbindung zu anderen Anbietern</li></ul><p><b>Version 1.5.2 – 31.12.2026</b></p><ul><li>Klopfen klingt tiefer und wärmer</li><li>Tasten und Teile nutzen auf dem Handy die volle Breite, der Text passt jetzt hinein</li></ul><p><b>Version 1.5.1 – 31.12.2026</b></p><ul><li>Einstellung „Größer“ steht an erster Stelle und heißt jetzt „8 x 10 Felder“</li><li>Knopf heißt nur noch „Anleitung“</li></ul><p><b>Version 1.5 – 31.12.2026</b></p><ul><li>Neu: großes Brett mit 8 Spalten und 10 Reihen, mit eigener Bestenliste</li><li>Neu: Knopf für die Anleitung, die Änderungen stehen dort am Ende</li><li>Hinweistext zwischen Brett und Teilen entfernt, dafür mehr Platz fürs Brett</li><li>Ein Teil wackelt kurz, wenn es nicht passt</li></ul><p><b>Version 1.4 – 31.12.2026</b></p><ul><li>Neuer Name: Klötzchen (vorher Holzglück)</li><li>Neues Lied: Pachelbels Kanon ersetzt „Guten Abend, gut’ Nacht“</li><li>Neu: Bestenliste zurücksetzen, mit Sicherheitsfrage</li><li>Spielanleitung gekürzt</li></ul><p><b>Version 1.3 – 30.12.2026</b></p><ul><li>Steuerung genauer: Teile rasten sauberer ein und springen nicht mehr zwischen zwei Plätzen</li><li>Neu: Platz auf dem Brett vor dem Loslassen sehen und verschieben</li><li>Verwackelte Tipper legen kein Teil mehr ungewollt ab</li><li>Tipper auf die Fugen zwischen den Feldern werden erkannt</li><li>Leichte Vibration auf Geräten, die das unterstützen</li></ul><p><b>Version 1.2 – 30.12.2026</b></p><ul><li>Fehler behoben: Melodie verstummte nach kurzer Zeit</li><li>Neu: eigene Taste für das Klopfen, an und aus</li><li>Neu: Liste der 10 besten Ergebnisse mit Datum</li></ul><p><b>Version 1.1 – 30.12.2026</b></p><ul><li>Neu: ruhige Melodie im Hintergrund, mit eigener Taste an und aus</li><li>Klopfgeräusche lauter und heller, auf iPhone und iPad auch bei Stummschaltung vorgesehen</li><li>Zurück-Taste entfernt</li></ul><p><b>Version 1.0 – 30.12.2026</b></p><ul><li>Erste spielbare Version mit 8x8-Brett</li><li>Teile antippen oder ziehen</li><li>Zurück-Taste, Tipps und Klopfgeräusche</li><li>Leichter Modus mit kleinen Teilen</li><li>Spielstand bleibt auf dem Gerät gespeichert</li></ul></div><p><button class="b l" id="copy">Änderungen kopieren</button></p></section></dialog>
+<dialog id="ask"><h2 id="at"></h2><p id="ap"></p><div><button class="b" id="a1"></button><button class="b l" id="a2"></button></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),N=8,KEY='kloetzchen1',OLD='holzglueck1';
+const rot=s=>s[0].map((_,c)=>s.map(r=>r[c]).reverse());
+const make=list=>list.flatMap(t=>{let s=t.split('/').map(r=>[...r].map(Number));const o=new Map();for(let i=0;i<4;i++){o.set(JSON.stringify(s),s);s=rot(s)}const a=[...o.values()];return[a.map(m=>m.flatMap((r,y)=>r.flatMap((v,x)=>v?[[y,x]]:[])))]});
+const SMALL=make(['1','11','111','11/11','10/11','11','111','10/11']),
+ ALL=make(['1','11','111','11/11','10/11','111','1111','100/111','001/111','010/111','110/011','011/110','11111','111/111','111/100/100','111/111/111']);
+const rnd=n=>Math.floor(Math.random()*n);
+const leer=()=>Array(N*S.H).fill(0);
+let S={H:8,alt:null,b:Array(64).fill(0),t:[null,null,null],s:0,top:[],id:Date.now(),mel:true,snd:true,easy:false},sel=-1,tip=null,drag=null,popT=0,justDragged=false;
+
+const fits=(b,p,r,c)=>p.every(([y,x])=>{y+=r;x+=c;return y>=0&&x>=0&&y<S.H&&x<N&&!b[y*N+x]});
+function put(b,p,r,c,k){
+ b=b.slice();for(const[y,x]of p)b[(y+r)*N+x+c]=k;
+ const cl=new Set();let n=0;
+ const K=n=>[...Array(n).keys()],lines=[...K(S.H).map(i=>K(N).map(j=>i*N+j)),...K(N).map(i=>K(S.H).map(j=>j*N+i))];
+ for(const L of lines)if(L.every(q=>b[q])){n++;L.forEach(q=>cl.add(q))}
+ const old=b.slice();cl.forEach(q=>b[q]=0);return{b,cl,n,old};
+}
+// Bewertung: Reihen schliessen, eng anlegen, keine Einzellöcher
+function rate(b){let v=0;const f=(y,x)=>y<0||x<0||y>=S.H||x>=N||b[y*N+x]>0;
+ for(let y=0;y<S.H;y++)for(let x=0;x<N;x++){const e=b[y*N+x]>0;let q=f(y-1,x)+f(y+1,x)+f(y,x-1)+f(y,x+1);if(!e){v-=q===4?9:q===3?3:0;v+=2}else v+=q*.5}return v}
+function bestPos(b,p,k=1){let m=null;for(let r=0;r<S.H;r++)for(let c=0;c<N;c++)if(fits(b,p,r,c)){const o=put(b,p,r,c,k),v=rate(o.b)+o.n*8;if(!m||v>m.v)m={r,c,v,b:o.b}}return m}
+// Jedes Teil wird auf ein Probebrett gelegt, daher sind alle drei Teile immer legbar
+function deal(b){const out=[],src=S.easy?SMALL:ALL;
+ for(let i=0;i<3;i++){let p,m,g=0;do{const f=g++<40?src[rnd(src.length)]:src[0];p=f[rnd(f.length)];m=bestPos(b,p)}while(!m);b=m.b;out.push({p,k:1+rnd(5)})}
+ for(let i=2;i;i--){const j=rnd(i+1);[out[i],out[j]]=[out[j],out[i]]}return out}
+const PERM=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+function findTip(){let top=null;for(const o of PERM){let b=S.b,first=null,n=0,v=0;for(const i of o){if(!S.t[i])continue;const m=bestPos(b,S.t[i].p);if(!m)break;first??={i,r:m.r,c:m.c};b=m.b;v=m.v;n++}if(first&&(!top||n*1e4+v>top.v))top={...first,v:n*1e4+v}}return top}
+const alive=()=>S.t.some(t=>t&&bestPos(S.b,t.p));
+
+const B=$('board');let C=[];
+function build(){document.querySelector('main').style.setProperty('--h',S.H);B.innerHTML=Array.from({length:N*S.H},(_,i)=>`<button class="c" data-i="${i}" tabindex="${i?-1:0}" aria-label="Reihe ${(i>>3)+1}, Spalte ${i%8+1}"></button>`).join('');C=[...B.children]}
+$('tray').innerHTML=[0,1,2].map(i=>`<button class="slot" data-s="${i}" aria-label="Teil ${i+1}"></button>`).join('');
+const T=[...$('tray').children];
+function pieceHTML(t,z){const h=Math.max(...t.p.map(q=>q[0]))+1,w=Math.max(...t.p.map(q=>q[1]))+1;
+ return{h,w,css:`grid-template:repeat(${h},${z}px)/repeat(${w},${z}px)`,html:t.p.map(([y,x])=>`<i class="on k${t.k}" style="grid-area:${y+1}/${x+1}"></i>`).join('')}}
+function paint(g){
+ const ghost=new Set(),line=new Set();let tp=false;
+ if(!g&&tip&&S.t[tip.i]){g=tip;tp=true}
+ if(g&&g.r>-9){const t=S.t[g.i];t.p.forEach(([y,x])=>ghost.add((y+g.r)*N+x+g.c));put(S.b,t.p,g.r,g.c,1).cl.forEach(q=>line.add(q))}
+ C.forEach((e,i)=>e.className='c'+(S.b[i]?' on k'+S.b[i]:'')+(ghost.has(i)?tp?' tip':' go':line.has(i)?' line':''));
+}
+function render(){
+ paint();B.classList.toggle('aim',sel>=0);
+ T.forEach((e,i)=>{const t=S.t[i];e.className='slot'+(sel===i?' sel':'')+(t&&!bestPos(S.b,t.p)?' no':'');e.disabled=!t;e.setAttribute('aria-pressed',sel===i);
+  if(t){const q=pieceHTML(t,1),z=Math.min(26,Math.floor(84/Math.max(q.h,q.w))),o=pieceHTML(t,z);e.innerHTML=`<span class="p" style="${o.css}">${o.html}</span>`}else e.innerHTML=''});
+ $('score').textContent=S.s;showTop();for(const k of['mel','snd']){$(k).setAttribute('aria-pressed',S[k]);$(k).lastChild.textContent=S[k]?'an':'aus'}$('easy').checked=S.easy;$('big').checked=S.H===10;$('sz').textContent=S.H===10?'Großes Brett':'';
+}
+const say=t=>$('msg').textContent=t;
+// Jedes Spiel hat genau einen Eintrag, der mitwächst
+function rank(){const n=new Date(),d=[n.getDate(),n.getMonth()+1].map(x=>String(x).padStart(2,'0')).join('.')+'.'+n.getFullYear();
+ S.top=[...S.top.filter(e=>e.id!==S.id),{id:S.id,s:S.s,d}].sort((a,b)=>b.s-a.s).slice(0,10)}
+function showTop(){const o=$('top');o.replaceChildren(...S.top.map((e,i)=>{const l=document.createElement('li'),a=document.createElement('span'),b=document.createElement('b'),c=document.createElement('span');a.textContent=i+1+'.';b.textContent=e.s+' Punkte';c.textContent=e.id===S.id?'jetzt, '+e.d:e.d||'ohne Datum';if(e.id===S.id)l.className='me';l.append(a,b,c);return l}));$('reset').hidden=!S.top.length;if(!S.top.length)o.textContent='Noch leer. Das erste Spiel kommt gleich hierher.'}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
+// Ton: Klopfen und Melodie
+let ac,mus,noise,hush,next=0,pos=0,song=0;
+const hz=m=>440*2**((m-69)/12);
+// Lieder als [Beginn, Ton, Lautstärke] in Schlägen; alle gemeinfrei
+function tune(mel,bass,len,bpm){let t=0;const e=[];for(const[m,d]of mel){if(m)e.push([t,m,1]);t+=d}bass.forEach((m,i)=>{for(let q=0;q<len;q++)e.push([mel.up+i*len+q,q?m+(q%2?7:12):m,.38])});return{e:e.sort((a,b)=>a[0]-b[0]),len:t,bpm}}
+const seq=(up,t)=>Object.assign(t.trim().split(/\s+/).map(x=>x.split(':').map(Number)),{up});
+const R=[.5,.25,.25,.5,.25,.25,.25,.25,.25,.25,.25,.25,.25,.25],lauf=t=>t.split(' ').map((m,i)=>m+':'+R[i%14]).join(' ')+' ',je=(t,d)=>t.split(' ').map(m=>m+':'+d).join(' ')+' ';
+const D8=[62,57,59,54,55,62,55,57],V1='78 76 74 73 71 69 71 73';
+const kanon=tune(seq(0,je(V1,2)+je('74 73 71 69 67 66 67 64',2)+je('74 78 81 79 78 74 78 76 74 71 74 81 79 83 81 79',1)+je('78 74 76 85 86 90 93 81 83 79 81 78 74 86',1)+'86:1.5 85:.5 '+lauf('81 78 79 81 78 79 81 69 71 73 74 76 78 79 78 74 76 78 66 67 69 71 69 67 69 66 67 69 67 71 69 67 66 64 66 64 62 64 66 67 69 71 67 71 69 71 73 74 69 71 73 74 76 78 79 81')+je(V1,2)+'74:4 0:2'),[...D8,...D8,...D8,...D8,...D8,...D8,62],2,84);
+const A='76:1 76:1 77:1 79:1 79:1 77:1 76:1 74:1 72:1 72:1 74:1 76:1 ',Z='74:1.5 72:.5 72:2 ';
+const freude=tune(seq(0,A+'76:1.5 74:.5 74:2 '+A+Z+'74:1 74:1 76:1 72:1 74:1 76:.5 77:.5 76:1 72:1 74:1 76:.5 77:.5 76:1 74:1 72:1 74:1 67:2 '+A+Z+'0:4'),[60,55,60,55,60,55,60,60,55,55,55,55,60,55,60,60],4,92);
+const bach=(()=>{const e=[];`60 64 67 72 76,60 62 69 74 77,59 62 67 74 77,60 64 67 72 76,60 64 69 76 81,60 62 66 69 74,59 62 67 74 79,59 60 64 67 72,57 60 64 67 72,50 57 62 66 72,55 59 62 67 71,55 58 64 67 73,53 57 62 69 74,53 56 62 65 71,52 55 60 67 72,52 53 57 60 65,50 53 57 60 65,43 50 55 59 65,48 52 55 60 64`.split(',').forEach((b,i)=>{const n=b.split(' ').map(Number);for(let h=0;h<2;h++)[0,1,2,3,4,2,3,4].forEach((k,j)=>e.push([i*4+h*2+j/4,n[k]+12,j?.6:.8]))});e.push([76,60,.7],[76.1,76,.7],[76.2,84,.7]);return{e,len:82,bpm:66}})();
+const SONGS=[kanon,bach,freude];
+function pling(m,t,v){const f=hz(m);for(const[k,a,d]of[[1,.2,1.5],[2,.05,.7],[4,.03,.2]]){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*k;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(a*v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(mus);o.start(t);o.stop(t+d+.02)}}
+setInterval(()=>{if(!S.mel||ac?.state!=='running')return;
+ for(;;){const L=SONGS[song],z=60/L.bpm;if(pos>=L.e.length){if(next+L.len*z>ac.currentTime+1.2)return;next+=L.len*z;pos=0;song=(song+1)%SONGS.length;continue}
+  const[b,m,v]=L.e[pos];let t=next+b*z;if(t>ac.currentTime+1.2)return;
+  if(t<ac.currentTime){t=ac.currentTime+.1;next=t-b*z} // nach einer Pause an derselben Stelle weiter
+  pling(m,t,v);pos++}},200);
+// Läuft bei jedem Antippen, denn Browser erlauben Ton erst danach
+function sound(){
+ const on=(S.snd||S.mel)&&!document.hidden;
+ try{
+  if(!ac){if(!on)return;try{navigator.audioSession.type='playback'}catch{}
+   ac=new(window.AudioContext||window.webkitAudioContext)();ac.onstatechange=()=>{if(ac.state!=='running'&&(S.snd||S.mel)&&!document.hidden)ac.resume().catch(()=>{})};mus=ac.createGain();mus.connect(ac.destination);
+   noise=ac.createBuffer(1,ac.sampleRate*.05,ac.sampleRate);const n=noise.getChannelData(0);for(let i=0;i<n.length;i++)n[i]=(Math.random()*2-1)*(1-i/n.length)**4;
+   // Stille Tonspur: hält auf iPhone und iPad den Ton trotz Stummschalter offen
+   const w=new Uint8Array(8044).fill(128),d=new DataView(w.buffer),T=(o,x)=>[...x].forEach((c,i)=>w[o+i]=c.charCodeAt(0));
+   T(0,'RIFF');d.setUint32(4,8036,true);T(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);T(36,'data');d.setUint32(40,8000,true);
+   hush=new Audio(URL.createObjectURL(new Blob([w],{type:'audio/wav'})));hush.loop=true}
+  mus.gain.setTargetAtTime(S.mel?.55:0,ac.currentTime,.08);
+  if(on){if(ac.state!=='running')ac.resume().catch(()=>{});if(hush.paused)hush.play().catch(()=>{})}else{hush.pause();ac.suspend().catch(()=>{})}
+ }catch{}
+}
+for(const k of['pointerup','touchend','click','keydown'])addEventListener(k,()=>sound(),true);
+document.addEventListener('visibilitychange',sound);
+function knock(f,d=0){if(!S.snd)return;sound();if(!ac)return;try{
+ const t=ac.currentTime+d+.01,n=ac.createBufferSource(),q=ac.createBiquadFilter(),ng=ac.createGain();n.buffer=noise;q.type='bandpass';q.frequency.value=f*2.8;q.Q.value=1.2;ng.gain.value=.9;n.connect(q).connect(ng).connect(ac.destination);n.start(t);
+ for(const[k,a,l]of[[1.65,.55,.15],[3.4,.14,.06]]){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(f*k,t);g.gain.setValueAtTime(a,t);g.gain.exponentialRampToValueAtTime(.0001,t+l);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+l+.02)}
+}catch{}}
+function shake(i){knock(165);const e=T[i];e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')}
+function buzz(n){try{navigator.vibrate?.(n)}catch{}}
+function place(i,r,c){
+ const t=S.t[i];
+ const o=put(S.b,t.p,r,c,t.k);S.b=o.b;S.t[i]=null;const plus=t.p.length+10*o.n*o.n;S.s+=plus;rank();
+ sel=-1;tip=null;if(S.t.every(x=>!x))S.t=deal(S.b);
+ knock(240);buzz(18);clearTimeout(popT);render();t.p.forEach(([y,x])=>{const q=(y+r)*N+x+c;if(S.b[q])C[q].classList.add('set')});
+ if(o.n){o.cl.forEach(q=>C[q].className='c on pop k'+o.old[q]);popT=setTimeout(()=>paint(),460);
+  for(let j=0;j<o.n+1;j++)knock(420+j*110,.1+j*.1);
+  const w=$('bird');w.classList.remove('hop');void w.getBoundingClientRect();w.classList.add('hop');
+  say(o.n>1?`Wunderbar, ${o.n} auf einmal! ${plus} Punkte`:`Schön! ${plus} Punkte`)}
+ else say('Gut gelegt.');
+ save();if(!alive())setTimeout(over,700);
+}
+function ask(h,p,a,fa,b,fb){$('at').textContent=h;$('ap').textContent=p;$('a1').textContent=a;$('a2').textContent=b;$('a1').onclick=()=>{$('ask').close();fa()};$('a2').onclick=()=>{$('ask').close();fb()};if(!$('ask').open)$('ask').showModal()}
+function over(){if(!alive())ask('Kein Platz mehr',`Schön gespielt! Das waren ${S.s} Punkte.${S.top.some(e=>e.id===S.id)?` Platz ${S.top.findIndex(e=>e.id===S.id)+1} der Bestenliste.`:''}`,'Neues Spiel',fresh,'Brett ansehen',()=>{})}
+function fresh(){S.b=leer();S.s=0;S.id=Date.now();S.t=deal(S.b);sel=-1;tip=null;render();save();say('Ein Teil antippen, dann aufs Brett tippen.')}
+
+// Antippen
+T.forEach((e,i)=>e.addEventListener('click',()=>{if(justDragged||!S.t[i])return;if(tip?.i!==i)tip=null;sel=sel===i?-1:i;if(sel<0)tip=null;render();say(sel<0?'Ein Teil antippen, dann aufs Brett tippen.':'Aufs Brett tippen oder dort schieben.')}));
+B.addEventListener('click',e=>{
+ if(e.detail)return;const d=e.target.dataset.i;if(d===undefined)return;const y=d>>3,x=d%8;
+ if(sel<0){say('Erst unten ein Teil antippen.');return}
+ const p=S.t[sel].p;
+ if(tip&&tip.i===sel&&p.some(([a,b])=>a+tip.r===y&&b+tip.c===x)){place(sel,tip.r,tip.c);return}
+ const my=p.reduce((a,q)=>a+q[0],0)/p.length,mx=p.reduce((a,q)=>a+q[1],0)/p.length;let m=null;
+ for(const[a,b]of p){const r=y-a,c=x-b;if(fits(S.b,p,r,c)){const v=Math.hypot(a-my,b-mx);if(!m||v<m.v)m={r,c,v}}}
+ if(m)place(sel,m.r,m.c);else{say('Hier passt das Teil nicht.');shake(sel)}
+});
+B.addEventListener('keydown',e=>{const s={ArrowLeft:-1,ArrowRight:1,ArrowUp:-8,ArrowDown:8}[e.key];if(!s)return;e.preventDefault();C[+document.activeElement.dataset.i+s]?.focus()});
+
+// Zielen: ein Ziel wechselt erst, wenn ein anderes deutlich näher liegt
+const F=$('fly');let G=null;
+function measure(){const a=C[0].getBoundingClientRect(),b=C[1].getBoundingClientRect();G={x:a.left,y:a.top,z:b.left-a.left,w:a.width}}
+function choose(m,e){const d=drag,o=d.at;
+ if(o&&m&&(o.r!==m.r||o.c!==m.c)&&o.v2!==undefined&&o.v2-m.v<.14)m=o;
+ if(o?.r===m?.r&&o?.c===m?.c)return;
+ d.old=o;d.when=e.timeStamp;d.px=d.lx??e.clientX;d.py=d.ly??e.clientY;d.at=m;paint(m||{i:d.i,r:-99,c:0});if(m)buzz(6)}
+// Ziehen: Teil schwebt über dem Finger und bleibt sichtbar
+function aim(e){
+ const d=drag,p=S.t[d.i].p,z=G.z,L=e.clientX-d.w*z/2,O=e.clientY-d.h*z/2-(e.pointerType==='mouse'?0:z*(d.h/2+.7));
+ F.style.transform=`translate(${L}px,${O}px)`;
+ const fx=(L-G.x)/z,fy=(O-G.y)/z;let m=null;if(d.at)d.at.v2=Math.hypot(d.at.r-fy,d.at.c-fx);
+ for(let y=Math.floor(fy)-1;y<=fy+2;y++)for(let x=Math.floor(fx)-1;x<=fx+2;x++){const v=Math.hypot(y-fy,x-fx);if(v<.85&&(!m||v<m.v)&&fits(S.b,p,y,x))m={i:d.i,r:y,c:x,v}}
+ if(!m&&d.at?.v2<.95)return;
+ choose(m,e)}
+// Auf dem Brett: Finger auflegen zeigt den Platz, Schieben korrigiert, Loslassen legt ab
+function slide(e){
+ const d=drag,p=S.t[d.i].p,fx=(e.clientX-G.x)/G.z,fy=(e.clientY-G.y)/G.z;
+ if(fx<-.6||fy<-.6||fx>N+.6||fy>S.H+.6){d.at&&(d.at.v2=9);choose(null,e);return}
+ const X=Math.min(N-1,Math.max(0,Math.floor(fx))),Y=Math.min(S.H-1,Math.max(0,Math.floor(fy)));
+ const on=(r,c)=>p.some(([a,b])=>a+r===Y&&b+c===X),cost=(r,c)=>Math.hypot(r+d.h/2-fy,c+d.w/2-fx)+(on(r,c)?0:.6);
+ if(d.tip&&on(d.tip.r,d.tip.c)){choose({i:d.i,r:d.tip.r,c:d.tip.c,v:0},e);return}
+ let m=null;for(let r=0;r<S.H;r++)for(let c=0;c<N;c++)if(fits(S.b,p,r,c)){const v=cost(r,c);if((on(r,c)||v<1.9)&&(!m||v<m.v))m={i:d.i,r,c,v}}
+ if(d.at)d.at.v2=cost(d.at.r,d.at.c);choose(m,e)}
+T.forEach((e,i)=>e.addEventListener('pointerdown',v=>{justDragged=false;if(S.t[i]&&!drag&&v.button===0)drag={i,id:v.pointerId,x:v.clientX,y:v.clientY,t0:v.timeStamp,far:0,on:false}}));
+B.addEventListener('pointerdown',e=>{if(drag||e.button!==0)return;
+ if(sel<0){say('Erst unten ein Teil antippen.');return}
+ measure();const p=S.t[sel].p;drag={i:sel,id:e.pointerId,board:true,on:true,tip:tip?.i===sel?tip:null,h:Math.max(...p.map(q=>q[0]))+1,w:Math.max(...p.map(q=>q[1]))+1};clearTimeout(popT);paint({i:sel,r:-99,c:0});slide(e);drag.lx=e.clientX;drag.ly=e.clientY});
+addEventListener('pointermove',e=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ if(drag.board){slide(e);drag.lx=e.clientX;drag.ly=e.clientY;return}
+ const m=Math.hypot(e.clientX-drag.x,e.clientY-drag.y);drag.far=Math.max(drag.far,m);
+ if(!drag.on){if(m<10)return;
+  drag.on=true;clearTimeout(popT);measure();const o=pieceHTML(S.t[drag.i],G.w);Object.assign(drag,{w:o.w,h:o.h});
+  F.style.cssText=o.css+';display:grid';F.innerHTML=o.html;T.forEach(t=>t.classList.remove('sel'));T[drag.i].firstChild.style.opacity=0;paint({i:drag.i,r:-99,c:0})}
+ aim(e);drag.lx=e.clientX;drag.ly=e.clientY});
+addEventListener('touchmove',e=>{if(drag&&e.cancelable)e.preventDefault()},{passive:false});
+function drop(e,ok){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(!d.on)return;
+ F.style.display='none';
+ if(!d.board){justDragged=true;setTimeout(()=>justDragged=false,60);
+  // kurzer, leicht verwackelter Tipper gilt als Antippen
+  if(ok&&d.far<28&&e.timeStamp-d.t0<350){tip=null;sel=d.i;render();say('Aufs Brett tippen oder dort schieben.');return}}
+ let a=d.at;
+ // beim Abheben rollt der Finger oft noch: dann gilt der Platz davor
+ if(d.old&&e.timeStamp-d.when<80&&Math.hypot(e.clientX-d.px,e.clientY-d.py)<G.z*.3)a=d.old;
+ if(ok&&a)place(d.i,a.r,a.c);else{render();if(ok){say(d.board?'Hier passt das Teil nicht.':'Nicht abgelegt. Bitte noch einmal.');shake(d.i)}}}
+addEventListener('pointerup',e=>drop(e,true));addEventListener('pointercancel',e=>drop(e,false));
+
+$('mel').onclick=()=>{S.mel=!S.mel;save();render();sound();say(S.mel?'Melodie ist an.':'Melodie ist aus.')};
+$('hint').onclick=()=>{const t=findTip();if(!t){over();return}tip=t;sel=t.i;render();say('Hier passt es gut: aufs Blinkende tippen.')};
+$('reset').onclick=()=>ask('Bestenliste zurücksetzen?','Alle Ergebnisse werden endgültig gelöscht. Das laufende Spiel bleibt erhalten.','Behalten',()=>{},'Zurücksetzen',()=>{S.top=[];render();save();say('Bestenliste ist zurückgesetzt.')});
+$('new').onclick=()=>ask('Neues Spiel?','Das jetzige Spiel wird dann beendet.','Weiterspielen',()=>{},'Neues Spiel',fresh);
+$('snd').onclick=()=>{S.snd=!S.snd;save();render();sound();knock(300);say(S.snd?'Klopfen ist an.':'Klopfen ist aus.')};
+$('easy').onchange=e=>{S.easy=e.target.checked;save();say('Gilt ab den nächsten drei Teilen.')};
+$('big').onchange=e=>{const o=S.alt;S.alt={b:S.b,t:S.t,s:S.s,id:S.id,top:S.top};S.H=e.target.checked?10:8;clearTimeout(popT);sel=-1;tip=null;
+ if(o)Object.assign(S,o);else{Object.assign(S,{b:leer(),s:0,id:Date.now(),top:[]});S.t=deal(S.b)}
+ build();render();save();scrollTo({top:0});say(S.H===10?'Großes Brett.':'Kleines Brett.');if(!alive())over()};
+$('how').onclick=()=>{$('help').showModal();$('help').scrollTop=0};$('shut').onclick=()=>$('help').close();
+$('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText('Klötzchen\n'+$('log').innerText)}catch{ok=false}$('copy').textContent=ok?'Kopiert':'Bitte Text markieren und kopieren'};
+
+function start(d){
+ let o=d?.b?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem(OLD))}catch{}
+ if(o?.b?.length===N*(o?.H||8)&&o.t?.some(Boolean)){Object.assign(S,o);delete S.h;
+  if(!o.top){if(o.best>S.s)S.top=[{id:0,s:o.best,d:''}];if(S.s)rank()}delete S.best}else S.t=deal(S.b);
+ build();render();if(!alive())over();
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script></body></html>
