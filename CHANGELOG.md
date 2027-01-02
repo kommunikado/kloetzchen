@@ -1,5 +1,13 @@
 # Changelog – Klötzchen
 
+## Version 1.7.0 – 02.01.2027
+
+- Beim Scrollen wird kein Teil mehr versehentlich ausgewählt oder abgelegt
+- Zurück im Spiel rastet das ganze Feld von selbst wieder ein
+- Ziehen fühlt sich ruhiger an, am Rand des Bretts rasten Teile leichter ein
+- Blauer Rahmen erscheint nur noch bei Bedienung mit der Tastatur
+- Kurzes Vibrieren beim Ablegen, soweit das Gerät es zulässt
+
 ## Version 1.6.0 – 31.12.2026
 
 - Web-Fassung mit eigener Adresse, ohne Konto spielbar

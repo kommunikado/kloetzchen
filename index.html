@@ -18,7 +18,7 @@ html,body{height:100%}
 body{color-scheme:light;margin:0;background:var(--honey);color:var(--ink);font:18px/1.45 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Bree Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
 button{font:700 18px/1.15 "Atkinson Hyperlegible",Verdana,sans-serif;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-:focus-visible{outline:4px solid #0b5fd0;outline-offset:2px}
+:focus{outline:none}.kb :focus-visible{outline:4px solid #0b5fd0;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
@@ -47,9 +47,9 @@ h1{font-size:clamp(24px,8.2vw,32px);flex:1}
 <style>
 #msg{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 #tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.slot{height:104px;border-radius:14px;background:#dba650;display:grid;place-items:center;touch-action:none;padding:0}
+.slot{height:104px;border-radius:14px;background:#dba650;display:grid;place-items:center;touch-action:pan-y;padding:0}.hit{display:grid;place-items:center;min-width:62px;min-height:62px;padding:8px;touch-action:none}.ab .hit,.ab #board.aim{touch-action:pan-y}#fly.da{opacity:.82}
 .slot.sel{background:var(--cream);box-shadow:0 0 0 4px var(--red)}
-.slot.no .p{opacity:.4}.shake{animation:shake .35s}@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.slot:disabled{pointer-events:none}.slot.no .p{opacity:.4}.shake{animation:shake .35s}@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 .p{display:grid;gap:2px;pointer-events:none}.p i{border-radius:4px}
 #fly{position:fixed;left:0;top:0;z-index:9;pointer-events:none;display:none;gap:3px;filter:drop-shadow(0 8px 6px #0006)}
 .keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.keys button{padding:4px 2px;font-size:clamp(13px,4.1vw,17px)}main>header{margin-right:calc((var(--w) - var(--mx))/2)}#tray,.keys{width:var(--mx);margin-inline:calc((var(--w) - var(--mx))/2)}.tg span{display:block;font-weight:400}.keys .tg[aria-pressed=false]{background:#dba650;color:var(--ink);box-shadow:0 4px 0 #a87428}
@@ -83,7 +83,7 @@ dialog::backdrop{background:#2e180a99}dialog h2{font-size:30px}dialog div{displa
 <label><input type="checkbox" id="big">Größer: 8 x 10 Felder</label>
 <label><input type="checkbox" id="easy">Leichter: nur kleine Teile</label>
 <p><button class="b" id="how">Anleitung</button></p>
-<p id="ver">Version 1.6.0</p>
+<p id="ver">Version 1.7.0</p>
 </footer>
 <style>#sz{display:block;font:400 17px/1.4 "Atkinson Hyperlegible",Verdana,sans-serif}#ver{font-size:16px}
 #help{padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100% - 24px);font-size:18px;overscroll-behavior:contain}#help>header{position:sticky;top:0;height:auto;align-items:center;justify-content:space-between;background:var(--cream);padding:16px 20px;border-bottom:2px solid #dba650}#help>section{padding:8px 20px 24px}#help h3{font:400 24px/1.1 "Bree Serif",Georgia,serif;margin:28px 0 8px}#help ul{margin:0;padding-left:22px}#help li{margin:7px 0}#help div{display:block}</style>
@@ -94,9 +94,10 @@ dialog::backdrop{background:#2e180a99}dialog h2{font-size:30px}dialog div{displa
 <li>Volle Reihen und Spalten verschwinden und geben Extrapunkte.</li>
 <li>Neue Teile kommen, wenn alle drei gelegt sind. Sie sind immer so gewählt, dass alle drei passen können.</li>
 <li>„Tipp“ zeigt einen guten Platz: einfach auf die blinkenden Felder tippen.</li>
+<li>Nach unten geht es mit einem Wischer. Dabei wird kein Teil ausgewählt, und beim Zurückwischen rastet das ganze Feld wieder ein.</li>
 <li>„Melodie“ und „Klopfen“ schalten die Töne an und aus.</li>
 <li>Das große Brett hat 8 x 10 statt 8 x 8 Felder, ein eigenes Spiel und eine eigene Bestenliste. Beim Umschalten geht nichts verloren.</li></ul>
-<h3>Änderungen</h3><div id="log"><p><b>Version 1.6.0 – 31.12.2026</b></p><ul><li>Web-Fassung mit eigener Adresse, ohne Konto spielbar</li><li>Rotkehlchen als App-Symbol und Vollbild vom Home-Bildschirm</li><li>Schriften werden mitgeliefert, keine Verbindung zu anderen Anbietern</li></ul><p><b>Version 1.5.2 – 31.12.2026</b></p><ul><li>Klopfen klingt tiefer und wärmer</li><li>Tasten und Teile nutzen auf dem Handy die volle Breite, der Text passt jetzt hinein</li></ul><p><b>Version 1.5.1 – 31.12.2026</b></p><ul><li>Einstellung „Größer“ steht an erster Stelle und heißt jetzt „8 x 10 Felder“</li><li>Knopf heißt nur noch „Anleitung“</li></ul><p><b>Version 1.5 – 31.12.2026</b></p><ul><li>Neu: großes Brett mit 8 Spalten und 10 Reihen, mit eigener Bestenliste</li><li>Neu: Knopf für die Anleitung, die Änderungen stehen dort am Ende</li><li>Hinweistext zwischen Brett und Teilen entfernt, dafür mehr Platz fürs Brett</li><li>Ein Teil wackelt kurz, wenn es nicht passt</li></ul><p><b>Version 1.4 – 31.12.2026</b></p><ul><li>Neuer Name: Klötzchen (vorher Holzglück)</li><li>Neues Lied: Pachelbels Kanon ersetzt „Guten Abend, gut’ Nacht“</li><li>Neu: Bestenliste zurücksetzen, mit Sicherheitsfrage</li><li>Spielanleitung gekürzt</li></ul><p><b>Version 1.3 – 30.12.2026</b></p><ul><li>Steuerung genauer: Teile rasten sauberer ein und springen nicht mehr zwischen zwei Plätzen</li><li>Neu: Platz auf dem Brett vor dem Loslassen sehen und verschieben</li><li>Verwackelte Tipper legen kein Teil mehr ungewollt ab</li><li>Tipper auf die Fugen zwischen den Feldern werden erkannt</li><li>Leichte Vibration auf Geräten, die das unterstützen</li></ul><p><b>Version 1.2 – 30.12.2026</b></p><ul><li>Fehler behoben: Melodie verstummte nach kurzer Zeit</li><li>Neu: eigene Taste für das Klopfen, an und aus</li><li>Neu: Liste der 10 besten Ergebnisse mit Datum</li></ul><p><b>Version 1.1 – 30.12.2026</b></p><ul><li>Neu: ruhige Melodie im Hintergrund, mit eigener Taste an und aus</li><li>Klopfgeräusche lauter und heller, auf iPhone und iPad auch bei Stummschaltung vorgesehen</li><li>Zurück-Taste entfernt</li></ul><p><b>Version 1.0 – 30.12.2026</b></p><ul><li>Erste spielbare Version mit 8x8-Brett</li><li>Teile antippen oder ziehen</li><li>Zurück-Taste, Tipps und Klopfgeräusche</li><li>Leichter Modus mit kleinen Teilen</li><li>Spielstand bleibt auf dem Gerät gespeichert</li></ul></div><p><button class="b l" id="copy">Änderungen kopieren</button></p></section></dialog>
+<h3>Änderungen</h3><div id="log"><p><b>Version 1.7.0 – 02.01.2027</b></p><ul><li>Beim Scrollen wird kein Teil mehr versehentlich ausgewählt oder abgelegt</li><li>Zurück im Spiel rastet das ganze Feld von selbst wieder ein</li><li>Ziehen fühlt sich ruhiger an, am Rand des Bretts rasten Teile leichter ein</li><li>Blauer Rahmen erscheint nur noch bei Bedienung mit der Tastatur</li><li>Kurzes Vibrieren beim Ablegen, soweit das Gerät es zulässt</li></ul><p><b>Version 1.6.0 – 31.12.2026</b></p><ul><li>Web-Fassung mit eigener Adresse, ohne Konto spielbar</li><li>Rotkehlchen als App-Symbol und Vollbild vom Home-Bildschirm</li><li>Schriften werden mitgeliefert, keine Verbindung zu anderen Anbietern</li></ul><p><b>Version 1.5.2 – 31.12.2026</b></p><ul><li>Klopfen klingt tiefer und wärmer</li><li>Tasten und Teile nutzen auf dem Handy die volle Breite, der Text passt jetzt hinein</li></ul><p><b>Version 1.5.1 – 31.12.2026</b></p><ul><li>Einstellung „Größer“ steht an erster Stelle und heißt jetzt „8 x 10 Felder“</li><li>Knopf heißt nur noch „Anleitung“</li></ul><p><b>Version 1.5 – 31.12.2026</b></p><ul><li>Neu: großes Brett mit 8 Spalten und 10 Reihen, mit eigener Bestenliste</li><li>Neu: Knopf für die Anleitung, die Änderungen stehen dort am Ende</li><li>Hinweistext zwischen Brett und Teilen entfernt, dafür mehr Platz fürs Brett</li><li>Ein Teil wackelt kurz, wenn es nicht passt</li></ul><p><b>Version 1.4 – 31.12.2026</b></p><ul><li>Neuer Name: Klötzchen (vorher Holzglück)</li><li>Neues Lied: Pachelbels Kanon ersetzt „Guten Abend, gut’ Nacht“</li><li>Neu: Bestenliste zurücksetzen, mit Sicherheitsfrage</li><li>Spielanleitung gekürzt</li></ul><p><b>Version 1.3 – 30.12.2026</b></p><ul><li>Steuerung genauer: Teile rasten sauberer ein und springen nicht mehr zwischen zwei Plätzen</li><li>Neu: Platz auf dem Brett vor dem Loslassen sehen und verschieben</li><li>Verwackelte Tipper legen kein Teil mehr ungewollt ab</li><li>Tipper auf die Fugen zwischen den Feldern werden erkannt</li><li>Leichte Vibration auf Geräten, die das unterstützen</li></ul><p><b>Version 1.2 – 30.12.2026</b></p><ul><li>Fehler behoben: Melodie verstummte nach kurzer Zeit</li><li>Neu: eigene Taste für das Klopfen, an und aus</li><li>Neu: Liste der 10 besten Ergebnisse mit Datum</li></ul><p><b>Version 1.1 – 30.12.2026</b></p><ul><li>Neu: ruhige Melodie im Hintergrund, mit eigener Taste an und aus</li><li>Klopfgeräusche lauter und heller, auf iPhone und iPad auch bei Stummschaltung vorgesehen</li><li>Zurück-Taste entfernt</li></ul><p><b>Version 1.0 – 30.12.2026</b></p><ul><li>Erste spielbare Version mit 8x8-Brett</li><li>Teile antippen oder ziehen</li><li>Zurück-Taste, Tipps und Klopfgeräusche</li><li>Leichter Modus mit kleinen Teilen</li><li>Spielstand bleibt auf dem Gerät gespeichert</li></ul></div><p><button class="b l" id="copy">Änderungen kopieren</button></p></section></dialog>
 <dialog id="ask"><h2 id="at"></h2><p id="ap"></p><div><button class="b" id="a1"></button><button class="b l" id="a2"></button></div></dialog>
 <script>
 {
@@ -144,7 +145,7 @@ function paint(g){
 function render(){
  paint();B.classList.toggle('aim',sel>=0);
  T.forEach((e,i)=>{const t=S.t[i];e.className='slot'+(sel===i?' sel':'')+(t&&!bestPos(S.b,t.p)?' no':'');e.disabled=!t;e.setAttribute('aria-pressed',sel===i);
-  if(t){const q=pieceHTML(t,1),z=Math.min(26,Math.floor(84/Math.max(q.h,q.w))),o=pieceHTML(t,z);e.innerHTML=`<span class="p" style="${o.css}">${o.html}</span>`}else e.innerHTML=''});
+  if(t){const q=pieceHTML(t,1),z=Math.min(26,Math.floor(84/Math.max(q.h,q.w))),o=pieceHTML(t,z);e.innerHTML=`<span class="hit"><span class="p" style="${o.css}">${o.html}</span></span>`}else e.innerHTML=''});
  $('score').textContent=S.s;showTop();for(const k of['mel','snd']){$(k).setAttribute('aria-pressed',S[k]);$(k).lastChild.textContent=S[k]?'an':'aus'}$('easy').checked=S.easy;$('big').checked=S.H===10;$('sz').textContent=S.H===10?'Großes Brett':'';
 }
 const say=t=>$('msg').textContent=t;
@@ -194,7 +195,10 @@ function knock(f,d=0){if(!S.snd)return;sound();if(!ac)return;try{
  for(const[k,a,l]of[[1.65,.55,.15],[3.4,.14,.06]]){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(f*k,t);g.gain.setValueAtTime(a,t);g.gain.exponentialRampToValueAtTime(.0001,t+l);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+l+.02)}
 }catch{}}
 function shake(i){knock(165);const e=T[i];e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')}
-function buzz(n){try{navigator.vibrate?.(n)}catch{}}
+let tick;
+function buzz(n){try{if(navigator.vibrate){navigator.vibrate(n);return}if(n<10||!('switch' in HTMLInputElement.prototype))return;
+ if(!tick){tick=document.createElement('label');tick.setAttribute('aria-hidden','true');tick.style.display='none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');tick.append(i);document.body.append(tick)}
+ tick.click()}catch{}}
 function place(i,r,c){
  const t=S.t[i];
  const o=put(S.b,t.p,r,c,t.k);S.b=o.b;S.t[i]=null;const plus=t.p.length+10*o.n*o.n;S.s+=plus;rank();
@@ -205,14 +209,30 @@ function place(i,r,c){
   const w=$('bird');w.classList.remove('hop');void w.getBoundingClientRect();w.classList.add('hop');
   say(o.n>1?`Wunderbar, ${o.n} auf einmal! ${plus} Punkte`:`Schön! ${plus} Punkte`)}
  else say('Gut gelegt.');
- save();if(!alive())setTimeout(over,700);
+ save();if(scrollY>8)hoch();if(!alive())setTimeout(over,700);
 }
 function ask(h,p,a,fa,b,fb){$('at').textContent=h;$('ap').textContent=p;$('a1').textContent=a;$('a2').textContent=b;$('a1').onclick=()=>{$('ask').close();fa()};$('a2').onclick=()=>{$('ask').close();fb()};if(!$('ask').open)$('ask').showModal()}
 function over(){if(!alive())ask('Kein Platz mehr',`Schön gespielt! Das waren ${S.s} Punkte.${S.top.some(e=>e.id===S.id)?` Platz ${S.top.findIndex(e=>e.id===S.id)+1} der Bestenliste.`:''}`,'Neues Spiel',fresh,'Brett ansehen',()=>{})}
 function fresh(){S.b=leer();S.s=0;S.id=Date.now();S.t=deal(S.b);sel=-1;tip=null;render();save();say('Ein Teil antippen, dann aufs Brett tippen.')}
 
+// Scrollen und Spielen trennen: abgescrollt oder kurz danach wird nichts ausgewählt
+const HE=document.documentElement;let finger=false,perTouch=false,scrollT=-1e9,ruhe=0,stop=false;
+const hoch=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+const gesperrt=e=>e.pointerType==='touch'&&(scrollY>8||performance.now()-scrollT<250);
+function einrasten(){clearTimeout(ruhe);ruhe=setTimeout(()=>{if(finger||!perTouch||scrollY<=0)return;
+ const h=document.querySelector('main').offsetHeight,max=HE.scrollHeight-innerHeight;if(scrollY<Math.min(h*.4,max*.6))hoch()},140)}
+addEventListener('scroll',()=>{scrollT=performance.now();HE.classList.toggle('ab',scrollY>8);einrasten()},{passive:true});
+addEventListener('touchstart',()=>{finger=perTouch=true},{passive:true});
+for(const k of['touchend','touchcancel'])addEventListener(k,e=>{finger=e.touches.length>0;einrasten()},{passive:true});
+addEventListener('wheel',()=>perTouch=false,{passive:true});
+addEventListener('pointerdown',e=>{HE.classList.remove('kb');stop=gesperrt(e)},true);
+document.querySelector('main').addEventListener('click',e=>{if(e.detail&&stop&&scrollY>8&&!e.target.closest('.keys'))hoch()});
+addEventListener('keydown',e=>{if(/^(Tab|Arrow)/.test(e.key))HE.classList.add('kb')},true);
+// Zurück aus einer anderen App: ganzes Feld zeigen
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('help').open)scrollTo(0,0)});
+
 // Antippen
-T.forEach((e,i)=>e.addEventListener('click',()=>{if(justDragged||!S.t[i])return;if(tip?.i!==i)tip=null;sel=sel===i?-1:i;if(sel<0)tip=null;render();say(sel<0?'Ein Teil antippen, dann aufs Brett tippen.':'Aufs Brett tippen oder dort schieben.')}));
+T.forEach((e,i)=>e.addEventListener('click',v=>{if(v.detail&&stop)return;if(justDragged||!S.t[i])return;if(tip?.i!==i)tip=null;sel=sel===i?-1:i;if(sel<0)tip=null;render();say(sel<0?'Ein Teil antippen, dann aufs Brett tippen.':'Aufs Brett tippen oder dort schieben.')}));
 B.addEventListener('click',e=>{
  if(e.detail)return;const d=e.target.dataset.i;if(d===undefined)return;const y=d>>3,x=d%8;
  if(sel<0){say('Erst unten ein Teil antippen.');return}
@@ -235,10 +255,11 @@ function choose(m,e){const d=drag,o=d.at;
 function aim(e){
  const d=drag,p=S.t[d.i].p,z=G.z,L=e.clientX-d.w*z/2,O=e.clientY-d.h*z/2-(e.pointerType==='mouse'?0:z*(d.h/2+.7));
  F.style.transform=`translate(${L}px,${O}px)`;
- const fx=(L-G.x)/z,fy=(O-G.y)/z;let m=null;if(d.at)d.at.v2=Math.hypot(d.at.r-fy,d.at.c-fx);
+ // am Rand darf das Teil etwas überstehen und rastet trotzdem ein
+ const rand=(v,max)=>v<0&&v>-1.3?0:v>max&&v<max+1.3?max:v,fx=rand((L-G.x)/z,N-d.w),fy=rand((O-G.y)/z,S.H-d.h);let m=null;if(d.at)d.at.v2=Math.hypot(d.at.r-fy,d.at.c-fx);
  for(let y=Math.floor(fy)-1;y<=fy+2;y++)for(let x=Math.floor(fx)-1;x<=fx+2;x++){const v=Math.hypot(y-fy,x-fx);if(v<.85&&(!m||v<m.v)&&fits(S.b,p,y,x))m={i:d.i,r:y,c:x,v}}
  if(!m&&d.at?.v2<.95)return;
- choose(m,e)}
+ choose(m,e);F.classList.toggle('da',!!d.at)}
 // Auf dem Brett: Finger auflegen zeigt den Platz, Schieben korrigiert, Loslassen legt ab
 function slide(e){
  const d=drag,p=S.t[d.i].p,fx=(e.clientX-G.x)/G.z,fy=(e.clientY-G.y)/G.z;
@@ -248,21 +269,25 @@ function slide(e){
  if(d.tip&&on(d.tip.r,d.tip.c)){choose({i:d.i,r:d.tip.r,c:d.tip.c,v:0},e);return}
  let m=null;for(let r=0;r<S.H;r++)for(let c=0;c<N;c++)if(fits(S.b,p,r,c)){const v=cost(r,c);if((on(r,c)||v<1.9)&&(!m||v<m.v))m={i:d.i,r,c,v}}
  if(d.at)d.at.v2=cost(d.at.r,d.at.c);choose(m,e)}
-T.forEach((e,i)=>e.addEventListener('pointerdown',v=>{justDragged=false;if(S.t[i]&&!drag&&v.button===0)drag={i,id:v.pointerId,x:v.clientX,y:v.clientY,t0:v.timeStamp,far:0,on:false}}));
-B.addEventListener('pointerdown',e=>{if(drag||e.button!==0)return;
+T.forEach((e,i)=>e.addEventListener('pointerdown',v=>{justDragged=false;if(stop||v.pointerType==='touch'&&!v.target.closest('.hit'))return;if(S.t[i]&&!drag&&v.button===0)drag={i,id:v.pointerId,x:v.clientX,y:v.clientY,t0:v.timeStamp,far:0,on:false}}));
+B.addEventListener('pointerdown',e=>{if(drag||e.button!==0)return;if(stop)return;
  if(sel<0){say('Erst unten ein Teil antippen.');return}
- measure();const p=S.t[sel].p;drag={i:sel,id:e.pointerId,board:true,on:true,tip:tip?.i===sel?tip:null,h:Math.max(...p.map(q=>q[0]))+1,w:Math.max(...p.map(q=>q[1]))+1};clearTimeout(popT);paint({i:sel,r:-99,c:0});slide(e);drag.lx=e.clientX;drag.ly=e.clientY});
+ measure();const p=S.t[sel].p;drag={i:sel,id:e.pointerId,t0:e.timeStamp,x:e.clientX,y:e.clientY,board:true,on:true,tip:tip?.i===sel?tip:null,h:Math.max(...p.map(q=>q[0]))+1,w:Math.max(...p.map(q=>q[1]))+1};clearTimeout(popT);paint({i:sel,r:-99,c:0});slide(e);drag.lx=e.clientX;drag.ly=e.clientY});
 addEventListener('pointermove',e=>{
  if(!drag||e.pointerId!==drag.id)return;
+ (drag.weg??=[]).push([e.timeStamp,e.clientY]);if(drag.weg.length>12)drag.weg.shift();
  if(drag.board){slide(e);drag.lx=e.clientX;drag.ly=e.clientY;return}
  const m=Math.hypot(e.clientX-drag.x,e.clientY-drag.y);drag.far=Math.max(drag.far,m);
  if(!drag.on){if(m<10)return;
   drag.on=true;clearTimeout(popT);measure();const o=pieceHTML(S.t[drag.i],G.w);Object.assign(drag,{w:o.w,h:o.h});
-  F.style.cssText=o.css+';display:grid';F.innerHTML=o.html;T.forEach(t=>t.classList.remove('sel'));T[drag.i].firstChild.style.opacity=0;paint({i:drag.i,r:-99,c:0})}
+  F.style.cssText=o.css+';display:grid;transition:transform .09s ease-out';setTimeout(()=>F.style.transition='none',110);F.innerHTML=o.html;T.forEach(t=>t.classList.remove('sel'));T[drag.i].firstChild.style.opacity=0;paint({i:drag.i,r:-99,c:0})}
  aim(e);drag.lx=e.clientX;drag.ly=e.clientY});
 addEventListener('touchmove',e=>{if(drag&&e.cancelable)e.preventDefault()},{passive:false});
+function wischer(d,e){if(e.pointerType!=='touch'||e.timeStamp-d.t0>400||d.y-e.clientY<50)return false;
+ const p=(d.weg||[]).find(q=>e.timeStamp-q[0]<80);return !!p&&(p[1]-e.clientY)/Math.max(1,e.timeStamp-p[0])>.5}
 function drop(e,ok){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(!d.on)return;
  F.style.display='none';
+ if(ok&&wischer(d,e)){justDragged=true;setTimeout(()=>justDragged=false,60);sel=-1;tip=null;render();perTouch=false;scrollTo({top:document.querySelector('main').offsetHeight-20,behavior:'smooth'});return}
  if(!d.board){justDragged=true;setTimeout(()=>justDragged=false,60);
   // kurzer, leicht verwackelter Tipper gilt als Antippen
   if(ok&&d.far<28&&e.timeStamp-d.t0<350){tip=null;sel=d.i;render();say('Aufs Brett tippen oder dort schieben.');return}}
